@@ -104,13 +104,13 @@ function draw()
             balls[i].x += balls[i].dx;
             balls[i].y += balls[i].dy;
 
-        if (balls[i].dx > 0 && balls[i].x < rightX && balls[i].x + balls[i].r >= rightX && balls[i].y + balls[i].r >= rightY && balls[i].y - balls[i].r <= rightY + 100)
+        if ((balls[i].x < rightX && balls[i].x + balls[i].r >= rightX && balls[i].y + balls[i].r >= rightY && balls[i].y - balls[i].r <= rightY + 100))
         {
             balls[i].dx *= -1;
             balls[i].music.play();
             conjureBall();
         }
-        else if (balls[i].dx < 0 && balls[i].x > leftX + 30 && balls[i].x - balls[i].r <= leftX + 30 && balls[i].y + balls[i].r >= leftY && balls[i].y - balls[i].r <= leftY + 100)
+        else if (balls[i].x > leftX + 30 && balls[i].x - balls[i].r <= leftX + 30 && balls[i].y + balls[i].r >= leftY && balls[i].y - balls[i].r <= leftY + 100)
         {
             balls[i].dx *= -1;
             balls[i].music.play();
