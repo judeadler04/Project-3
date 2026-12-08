@@ -104,20 +104,24 @@ function draw()
             balls[i].x += balls[i].dx;
             balls[i].y += balls[i].dy;
 
-        if ((balls[i].x < rightX && balls[i].x + balls[i].r >= rightX && balls[i].y + balls[i].r >= rightY && balls[i].y - balls[i].r <= rightY + 100))
+            // 1. check ball is exactly at the edge of the paddle
+            // 2. check ball is hitting the top or bottom of the paddle
+        if (balls[i].dx > 0 && (balls[i].x < rightX && balls[i].x + balls[i].r >= rightX) && (balls[i].y + balls[i].r >= rightY && balls[i].y - balls[i].r <= rightY + 100))
         {
             balls[i].dx *= -1;
             balls[i].music.play();
             conjureBall();
         }
-        else if (balls[i].x > leftX + 30 && balls[i].x - balls[i].r <= leftX + 30 && balls[i].y + balls[i].r >= leftY && balls[i].y - balls[i].r <= leftY + 100)
+            // same thing but with left paddle
+        else if (balls[i].dx < 0 && (balls[i].x > leftX + 30 && balls[i].x - balls[i].r <= leftX + 30) && (balls[i].y + balls[i].r >= leftY && balls[i].y - balls[i].r <= leftY + 100))
         {
             balls[i].dx *= -1;
             balls[i].music.play();
             conjureBall();
         }
         
-        if (balls[i].y + balls[i].r >= height || balls[i].y - balls[i].r <= 0)
+            // check if da ball is hitting the top or bottom of the canvas
+        if (balls[i].y + balls[i].r >= 500 || balls[i].y - balls[i].r <= 0)
         {
             balls[i].dy *= -1;
             if (balls[i].x >= 0 && balls[i].x <= 500)
