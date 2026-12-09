@@ -8,13 +8,12 @@ let start = false;
 async function setup() 
 {
 
-    createCanvas(500, 500);
+    createCanvas(700, 700);
     
     leftX = 0;
     leftY = 0;
-    createCanvas(500, 500);
 
-    rightX = 470;
+    rightX = 670;
     rightY = 0;
 
     circleX = 250;
@@ -29,10 +28,6 @@ async function setup()
 
 
    conjureBall();
-
-
-
-
     
 }
 
@@ -42,7 +37,7 @@ function keyPressed()
     {
         leftY -= 50;
     }
-    if ((key == 's' || key == 'S') && leftY < 400)
+    if ((key == 's' || key == 'S') && leftY < 600)
     {
         leftY += 50;
     }
@@ -51,7 +46,7 @@ function keyPressed()
     {
         rightY -= 50;
     }
-    if (key == 'ArrowDown' && rightY < 400)
+    if (key == 'ArrowDown' && rightY < 600)
     {
         rightY += 50;
     }
@@ -83,15 +78,17 @@ function draw()
         fill(255, 255, 255);
         textFont(theFont);
         textAlign(CENTER);
-        textSize(50);
-        text("POLLYBALL", 250, 250);
+        textSize(70);
+        fill(255, 70, 70);
+        text("POLLYBALL", 350, 350);
+        fill(255, 255, 255);
 
-        textSize(15);
-        text("Goal: Keep as many pucks in the rink as possible.", 250, 300);
-        textSize(10);
-        text("Controls: W/S for left paddle, ^/v for right paddle", 250, 320);
         textSize(20);
-        text("Press SPACE to start!", 250, 350);
+        text("Goal: Keep as many pucks in the rink as possible.", 350, 420);
+        textSize(15);
+        text("Controls: W/S for left paddle, ^/v for right paddle", 350, 450);
+        textSize(28);
+        text("Press SPACE to start!", 350, 500);
     }
 
     let printCount = ballTracker;
@@ -121,17 +118,17 @@ function draw()
         }
         
             // check if da ball is hitting the top or bottom of the canvas
-        if (balls[i].y + balls[i].r >= 500 || balls[i].y - balls[i].r <= 0)
+        if (balls[i].y + balls[i].r >= 700 || balls[i].y - balls[i].r <= 0)
         {
             balls[i].dy *= -1;
-            if (balls[i].x >= 0 && balls[i].x <= 500)
+            if (balls[i].x >= 0 && balls[i].x <= 700)
             {
                 balls[i].music.play();
             }
         }
         circle(balls[i].x, balls[i].y, balls[i].r * 2);
 
-        if (balls[i].x + balls[i].r < 0 || balls[i].x - balls[i].r > 500)
+        if (balls[i].x + balls[i].r < 0 || balls[i].x - balls[i].r > 700)
         {
             printCount--;
         }
@@ -139,14 +136,14 @@ function draw()
     }
 
 
-    textSize(10);
+    textSize(15);
     textFont(theFont);
-    text("Juggling: " + printCount, 100, 30);
+    text("Juggling: " + printCount, 140, 45);
     if (printCount > theMax)
     {
         theMax = printCount;
     }
-    text("Max: " + theMax, 330, 30);
+    text("Max: " + theMax, 460, 45);
 
     if (printCount == 0)
     {
@@ -159,8 +156,8 @@ function draw()
 function conjureBall()
 {
     ballTracker++;
-    balls[ballTracker] = {x: floor(random(200, 300)), y: floor(random(200, 300)), r: floor(random(10, 20)),
-        dx: floor(random(1, 5)) * random([-1, 1]), dy: floor(random(1, 5)) * random([-1, 1]), music: random([hitOne, hitTwo])};
+    balls[ballTracker] = {x: floor(random(200, 300)), y: floor(random(200, 300)), r: floor(random(10, 30)),
+        dx: floor(random(3, 8)) * random([-1, 1]), dy: floor(random(1, 5)) * random([-1, 1]), music: random([hitOne, hitTwo])};
 }
 
 function lose()
@@ -169,14 +166,14 @@ function lose()
     {
             loseSound.play();
     }
-    textSize(50);
+    textSize(70);
     textAlign(CENTER);
     fill(255, 70, 70);
     textFont(theFont);
-    text("GAME OVER", 250, 250);
+    text("GAME OVER", 350, 350);
     fill(255, 255, 255);
     textSize(20);
-    text("Best Score: " + theMax, 250, 300);
+    text("Best Score: " + theMax, 350, 420);
     textSize(15);
-    text("Press R to restart.", 250, 350);
+    text("Press R to restart.", 350, 450);
 }
