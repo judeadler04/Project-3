@@ -1,4 +1,3 @@
-
 // Sound declarations
 let hitOne;
 let hitTwo;
@@ -136,9 +135,9 @@ function draw()
     // Start the game when the user presses space, and the artist statement isn't requested
     if (start == true)
     {
-        let i = 1;
-        let gameCount = ballTracker;
-        for (let i = 1; i <= ballTracker; i++) {
+        for (let i = 1; i <= ballTracker; i++) 
+            {
+            //add to the x and y values by either -1 or 1
             balls[i].x += balls[i].dx;
             balls[i].y += balls[i].dy;
 
@@ -151,7 +150,7 @@ function draw()
 
             // balls[i].dx > 0 ensures that the ball is moving towards the right paddle, and ensures that in that exact frame when 
             // the ball touches the paddle, that its dx gets multiplied. if you don't include this, it gets all weird with bouncing back
-            // ad fourth between like two very small locations
+            // ad fourth between like two very small locations. It like destoryed my github page
 
             // balls[i].x < rightX && balls[i].x + balls[i].r >= rightX just makes sure the side of the ball is exactly hitting the paddle AND
             // the ball is still in play. If it was passed rightX, then it's considered lost
